@@ -280,6 +280,21 @@
         <main>
             <h2 class="section-title"><i class="fa-solid fa-terminal"></i> Latest Writeups</h2>
 
+<!-- Race condition (TOCTOU) in branch creation/activation -->
+<article class="post-card">
+    <div class="post-meta">
+        <span class="badge">[Web Security]</span>
+        <span class="post-category"><i class="fa-solid fa-bug"></i> Bug Bounty</span>
+    </div>
+    <h3 class="post-title">
+        <a href="posts/Race-in-branches.html">Race condition (TOCTOU) in branch creation/activation</a>
+    </h3>
+    <p class="post-excerpt">
+    A writeup on bypassing a per-account limit of 5 branches by racing a non-atomic check-then-act flow. Using an HTTP/2 single-packet attack with unique branch names, multiple create requests pass the limit check before any commits — then the same technique is applied to the activation endpoint to exceed the active-branch cap.</p>
+    <a href="posts/Race-in-branches.html" class="read-more">
+        Read Writeup <i class="fa-solid fa-arrow-right"></i>
+    </a>
+</article>
 
             
 <!-- Stored XSS in Admin Portal via dangerouslySetInnerHTML in Delete-Confirmation -->
