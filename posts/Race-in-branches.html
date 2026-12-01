@@ -130,7 +130,7 @@
     <article>
       <p>The platform limits each account to 5 branches. To bypass that limit, my first idea was a race condition (TOCTOU), so I intercepted the branch-creation request: <code>POST /rest-api/v1/branches</code></p>
 <div class="img-container">
-<img src="images/1.png" alt="Proof of Concept Image">
+<img src="images/branches/1.png" alt="Proof of Concept Image">
 </div>
       
       <p>To bypass this limit, my first idea was a race condition (TOCTOU).</p>
@@ -144,13 +144,13 @@
       <p>I created 4 branches, then built a group of 30 requests and sent them in a single packet (single-packet attack).</p>
 
 <div class="img-container">
-<img src="images/2.png" alt="Proof of Concept Image">
+<img src="images/branches/2.png" alt="Proof of Concept Image">
 </div>
       
       <p>But I found a validation on the branch name &mdash; two branches can't share the same name &mdash; so each of the 30 requests needed a unique name.</p>
 
 <div class="img-container">
-<img src="images/3.png" alt="Proof of Concept Image">
+<img src="images/branches/3.png" alt="Proof of Concept Image">
 </div>
       
       <p>So I repeated the process, this time starting from 3 existing branches</p>
@@ -158,7 +158,7 @@
       <p>This succeeded &mdash; I ended up with more than the allowed number.</p>
 
 <div class="img-container">
-<img src="images/4.png" alt="Proof of Concept Image">
+<img src="images/branches/4.png" alt="Proof of Concept Image">
 </div>
       
       <p>Another problem I couldn't activate all of them, because activating hit the max active-branch limit.</p>
@@ -170,13 +170,13 @@
       <p>And fired the activation requests as a single-packet attack in Burp Repeater</p>
 
 <div class="img-container">
-<img src="images/5.png" alt="Proof of Concept Image">
+<img src="images/branches/5.png" alt="Proof of Concept Image">
 </div>
       
       <p>I have now managed to create more than the permitted number</p>
 
       <div class="img-container">
-<img src="images/6.png" alt="Proof of Concept Image">
+<img src="images/branches/6.png" alt="Proof of Concept Image">
 </div>
  <p>Unfortunately, however, the report was rejected because it was a duplicate</p>
       
