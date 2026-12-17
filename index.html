@@ -1,511 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Omar Mesalam | Security Research & Writeups " http://127.0.0.1/</title>
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/jpeg" href="posts/boy-modified.png">    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">    
-    <style>
-        :root {
-            --bg-dark: #12161f;
-            --card-bg: rgba(22, 28, 39, 0.85);
-            --border-color: rgba(255, 255, 255, 0.08);
-            --accent-green: #10b981;
-            --accent-glow: rgba(16, 185, 129, 0.15);
-            --text-main: #f1f5f9;
-            --text-sub: #94a3b8;
-            --font-code: 'Fira Code', monospace;
-            --font-sans: 'Inter', sans-serif;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141418">
+<title>Omar Mosalam | Security Research &amp; Writeups</title>
+<meta name="description" content="Offensive security research, penetration testing, and bug-bounty writeups by Omar Mosalam.">
+<style>
+  :root{
+    --bg:#141418; --surface:#1a1a1f;
+    --text:#ececf0; --muted:#8e8e98; --faint:#5c5c66;
+    --accent:#37d67a; --accent-dim:#2a9d5c; --border:#26262e;
+    --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+    --sans:-apple-system,"Segoe UI",system-ui,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;
+    padding:18px 40px;background:rgba(20,20,24,.82);backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+  .logo{font-family:var(--mono);font-size:20px;font-weight:700;letter-spacing:-.5px;color:var(--text);text-decoration:none;}
+  .logo .p{color:var(--accent);}
+  .nav-links{display:flex;align-items:center;gap:28px;}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:500;transition:color .15s;}
+  .nav-links a.active,.nav-links a:hover{color:var(--text);}
 
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            font-family: var(--font-sans);
-            line-height: 1.6;
-            padding-bottom: 50px;
-        }
+  .wrap{max-width:860px;margin:0 auto;padding:0 32px;}
 
-        /* Top Nav */
-        .navbar {
-            border-bottom: 1px solid var(--border-color);
-            padding: 16px 0;
-            background: rgba(18, 22, 31, 0.9);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+  header.hero{padding:76px 0 46px;border-bottom:1px solid var(--border);}
+  .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:18px;}
+  .hero h1{font-size:54px;line-height:1.04;font-weight:800;letter-spacing:-1.5px;margin-bottom:20px;}
+  .hero p{font-size:18px;color:var(--muted);max-width:640px;line-height:1.65;}
+  .hero .tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px;}
+  .tag{font-family:var(--mono);font-size:12px;color:var(--muted);padding:5px 12px;border:1px solid var(--border);border-radius:999px;}
+  .tag::before{content:"#";color:var(--accent-dim);}
 
-        .nav-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+  section.posts{padding:44px 0 70px;}
+  .section-label{font-family:var(--mono);font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--faint);margin-bottom:10px;}
+  .post{display:block;text-decoration:none;color:inherit;padding:30px 0;border-bottom:1px solid var(--border);}
+  .post:hover h2{color:var(--accent);}
+  .post .cat{font-family:var(--mono);font-size:12px;letter-spacing:.3px;color:var(--accent);margin-bottom:11px;display:flex;gap:9px;align-items:center;flex-wrap:wrap;}
+  .post .cat .type{color:var(--muted);}
+  .post .cat .dot{color:var(--faint);}
+  .post h2{font-size:26px;line-height:1.24;font-weight:700;letter-spacing:-.5px;margin-bottom:11px;transition:color .15s;}
+  .post .desc{font-size:15.5px;color:var(--muted);max-width:700px;margin-bottom:15px;line-height:1.6;}
+  .post .meta{font-family:var(--mono);font-size:12.5px;color:var(--faint);display:flex;gap:16px;align-items:center;}
+  .post .meta .arrow{margin-left:auto;color:var(--accent);font-weight:700;opacity:0;transform:translateX(-6px);transition:.18s;}
+  .post:hover .meta .arrow{opacity:1;transform:translateX(0);}
 
-        .logo {
-            font-family: var(--font-code);
-            font-weight: 700;
-            color: var(--text-main);
-            text-decoration: none;
-        }
+  footer{border-top:1px solid var(--border);padding:34px 0;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  footer .c{font-family:var(--mono);font-size:13px;color:var(--faint);}
+  footer nav{position:static;padding:0;background:none;border:none;backdrop-filter:none;}
+  footer a{color:var(--muted);text-decoration:none;font-size:13px;margin-left:18px;}
+  footer a:hover{color:var(--accent);}
 
-        .logo-accent { color: var(--accent-green); }
-
-        .nav-links a {
-            color: var(--text-sub);
-            text-decoration: none;
-            margin-left: 20px;
-            font-family: var(--font-code);
-            font-size: 0.9rem;
-        }
-
-        .nav-links a:hover { color: var(--accent-green); }
-
-        /* Main Container */
-        .container {
-            max-width: 1000px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
-
-        /* Hero Banner Section */
-        .hero-banner {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 30px;
-            display: flex;
-            align-items: center;
-            gap: 35px;
-            margin-bottom: 40px;
-        }
-
-        .hero-avatar-container {
-            flex-shrink: 0;
-        }
-
-      .hero-avatar {
-    width: 160px;
-    height: 160px;
-    border-radius: 50%; /* تم التعديل لشكل دائري كامل */
-    object-fit: cover;
-    border: 2px solid var(--accent-green);
-    box-shadow: 0 0 15px var(--accent-glow);
-        }
-
-        .hero-info {
-            flex-grow: 1;
-        }
-
-        .hero-name {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 6px;
-        }
-
-        .hero-sub {
-            color: var(--text-sub);
-            font-size: 0.95rem;
-            margin-bottom: 14px;
-        }
-
-        .tags-wrapper {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 18px;
-        }
-
-        .tech-tag {
-            background: var(--accent-glow);
-            color: var(--accent-green);
-            border: 1px solid rgba(16, 185, 129, 0.2);
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 0.78rem;
-            font-family: var(--font-code);
-        }
-
-        .hero-contacts {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-            font-size: 0.88rem;
-            color: var(--text-sub);
-        }
-
-        .hero-contacts a {
-            color: var(--text-sub);
-            text-decoration: none;
-        }
-
-        .hero-contacts a:hover { color: var(--accent-green); }
-        .hero-contacts i { color: var(--accent-green); margin-right: 5px; }
-
-        /* Recent Writeups Section */
-        .section-title {
-            font-size: 1.25rem;
-            font-family: var(--font-code);
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .section-title i { color: var(--accent-green); }
-
-        .posts-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .post-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 22px;
-            transition: transform 0.2s, border-color 0.2s;
-        }
-
-        .post-card:hover {
-            border-color: rgba(16, 185, 129, 0.4);
-            transform: translateY(-2px);
-        }
-
-        .post-meta {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.8rem;
-            color: var(--text-sub);
-            margin-bottom: 8px;
-        }
-
-        .badge {
-            color: var(--accent-green);
-            font-family: var(--font-code);
-        }
-
-        .post-title {
-            font-size: 1.15rem;
-            margin-bottom: 8px;
-        }
-
-        .post-title a {
-            color: var(--text-main);
-            text-decoration: none;
-        }
-
-        .post-title a:hover { color: var(--accent-green); }
-
-        .post-excerpt, .post-description {
-            color: var(--text-sub);
-            font-size: 0.9rem;
-            margin-bottom: 12px;
-        }
-
-        .read-more {
-            color: var(--accent-green);
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        @media (max-width: 768px) {
-            .hero-banner {
-                flex-direction: column;
-                text-align: center;
-            }
-            .hero-contacts, .tags-wrapper {
-                justify-content: center;
-            }
-        }
-    </style>
+  @media(max-width:620px){
+    nav{padding:16px 20px;} .nav-links{gap:16px;}
+    .hero h1{font-size:38px;} .post h2{font-size:22px;}
+  }
+</style>
 </head>
 <body>
+  <nav>
+    <a class="logo" href="index.html">&gt; mosalam<span class="p">_</span></a>
+    <div class="nav-links">
+      <a class="active" href="index.html">Home</a>
+      <a href="blog.html">Writeups</a>
+      <a href="about.html">About</a>
+      <a href="mailto:omarmeslam2@gmail.com">Contact</a>
+    </div>
+  </nav>
 
-    <!-- Header Navbar -->
-    <header class="navbar">
-        <div class="nav-container">
-            <nav class="nav-links">
-                </a>
-            </nav>
-        </div>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Offensive Security · Research</div>
+      <h1>Omar Mosalam</h1>
+      <p>Penetration tester and bug-bounty hunter. I break web apps, networks, and Active Directory — then write up exactly how, so you can learn to do the same.</p>
+      <div class="tags">
+        <span class="tag">web-security</span>
+        <span class="tag">bug-bounty</span>
+        <span class="tag">red-team</span>
+        <span class="tag">network-security</span>
+      </div>
     </header>
 
-    <div class="container">
-        
-        <!-- Hero Section -->
-        <section class="hero-banner">
-            <div class="hero-avatar-container">
-                <img src="posts/boy-modified.png" alt="Omar Mesalam" class="hero-avatar">
-            </div>
+    <section class="posts">
+      <div class="section-label">// Latest Writeups</div>
 
-            <div class="hero-info">
-                <h1 class="hero-name">Omar Mesalam</h1>
-                
-                <div class="tags-wrapper">
-                    <span class="tech-tag">Penetration Testing</span>
-                    <span class="tech-tag">Web Security</span>
-                    <span class="tech-tag">Bug Bounty</span>
-                    <span class="tech-tag">Network Security</span>
-                </div>
+      <a class="post" href="posts/Race-in-branches.html">
+        <div class="cat">[Web Security]<span class="dot">·</span><span class="type">Bug Bounty</span></div>
+        <h2>Race Condition (TOCTOU) in Branch Creation / Activation</h2>
+        <div class="desc">Bypassing a per-account limit of 5 branches by racing a non-atomic check-then-act flow.</div>
+        <div class="meta"><span>2026</span><span>Bug Bounty</span><span class="arrow">read →</span></div>
+      </a>
 
-                <div class="hero-contacts">
-                    <span><i class="fa-solid fa-location-dot"></i> 127.0.0.1 </span>
-                    <span><i class="fa-brands fa-x-twitter"></i> <a href="https://x.com/Mesalam_403" target="_blank">Twitter</a></span>
-                    <span><i class="fa-brands fa-linkedin"></i> <a href="https://www.linkedin.com/in/mesalam" target="_blank">LinkedIn</a></span>
-                    <span><i class="fa-solid fa-envelope"></i> <a href="mailto:omarmeslam2@gmail.com">Contact Me</a></span>
-                </div>
-            </div>
-        </section>
+      <a class="post" href="posts/stored-xss-admin-portal.html">
+        <div class="cat">[Web Security]<span class="dot">·</span><span class="type">Bug Bounty</span></div>
+        <h2>Stored XSS in Admin Portal via dangerouslySetInnerHTML</h2>
+        <div class="desc">An unsanitized free-text field in the Events &amp; Actions feature leads to persistent admin-side script execution.</div>
+        <div class="meta"><span>2026</span><span>Bug Bounty</span><span class="arrow">read →</span></div>
+      </a>
 
-        <!-- Writeups Section -->
-        <main>
-            <h2 class="section-title"><i class="fa-solid fa-terminal"></i> Latest Writeups</h2>
+      <a class="post" href="posts/idor_form_writeup.html">
+        <div class="cat">[Web Security]<span class="dot">·</span><span class="type">Bug Bounty</span></div>
+        <h2>IDOR in Form Configuration Endpoint → Unauthorized Form Data Access</h2>
+        <div class="desc">An unauthenticated form-configuration endpoint with a predictable identifier leads to unauthorized data access and persistent access.</div>
+        <div class="meta"><span>2026</span><span>Bug Bounty</span><span class="arrow">read →</span></div>
+      </a>
 
-<!-- Race condition (TOCTOU) in branch creation/activation -->
-<article class="post-card">
-    <div class="post-meta">
-        <span class="badge">[Web Security]</span>
-        <span class="post-category"><i class="fa-solid fa-bug"></i> Bug Bounty</span>
+      <a class="post" href="posts/fireflow.html">
+        <div class="cat">[Web Exploitation · AI/MCP · K8s]<span class="dot">·</span><span class="type">Hack The Box</span></div>
+        <h2>FireFlow — Langflow RCE &amp; Full Attack Chain</h2>
+        <div class="desc">A full chain on a Hack The Box machine: Langflow RCE via CVE-2026-33017, credential harvesting, and a Kubernetes pivot.</div>
+        <div class="meta"><span>2026</span><span>HTB</span><span class="arrow">read →</span></div>
+      </a>
+
+      <a class="post" href="posts/Oauth_report.html">
+        <div class="cat">[Web Security]<span class="dot">·</span><span class="type">Bug Bounty</span></div>
+        <h2>Open OAuth Dynamic Client Registration — Auth Code Interception</h2>
+        <div class="desc">An unauthenticated OAuth dynamic client registration endpoint enabling authorization-code interception.</div>
+        <div class="meta"><span>2026</span><span>Bug Bounty</span><span class="arrow">read →</span></div>
+      </a>
+
+      <a class="post" href="posts/otp-bruteforce-account-takeover.html">
+        <div class="cat">[Web Security]<span class="dot">·</span><span class="type">Bug Bounty</span></div>
+        <h2>Pre-Account Takeover via Weak OTP</h2>
+        <div class="desc">A weak 5-digit OTP combined with missing rate limiting allows a pre-account takeover.</div>
+        <div class="meta"><span>2026</span><span>Bug Bounty</span><span class="arrow">read →</span></div>
+      </a>
+
+      <a class="post" href="posts/nexus.html">
+        <div class="cat">[Web &amp; Network Exploitation · VAPT]<span class="dot">·</span><span class="type">Hack The Box</span></div>
+        <h2>Nexus — Hack The Box — Writeup</h2>
+        <div class="desc">A full attack chain: subdomain enumeration, credential discovery via exposed files, and privilege escalation.</div>
+        <div class="meta"><span>2026</span><span>HTB</span><span class="arrow">read →</span></div>
+      </a>
+
+      <a class="post" href="posts/metasploitable3-writeup-linux.html">
+        <div class="cat">[Network Security · VAPT]<span class="dot">·</span><span class="type">CTF Writeup</span></div>
+        <h2>Breaking Metasploitable 3: Step-by-Step Exploitation (Linux)</h2>
+        <div class="desc">A detailed walkthrough covering enumeration, service exploitation, and privilege escalation.</div>
+        <div class="meta"><span>2026</span><span>VAPT</span><span class="arrow">read →</span></div>
+      </a>
+
+      <a class="post" href="posts/Invitation-Bypass.html">
+        <div class="cat">[Web Security]<span class="dot">·</span><span class="type">Bug Bounty</span></div>
+        <h2>Invitation Bypass</h2>
+        <div class="desc">Invitation-status manipulation can make invited users appear accepted and bypass the intended flow.</div>
+        <div class="meta"><span>2026</span><span>Bug Bounty</span><span class="arrow">read →</span></div>
+      </a>
+
+      <a class="post" href="posts/metasploitable2-writeup.html">
+        <div class="cat">[Network Security · VAPT]<span class="dot">·</span><span class="type">CTF Writeup</span></div>
+        <h2>Metasploitable 2 — Walkthrough &amp; Exploitation</h2>
+        <div class="desc">A detailed walkthrough covering enumeration, service exploitation, and root access.</div>
+        <div class="meta"><span>2026</span><span>VAPT</span><span class="arrow">read →</span></div>
+      </a>
+
+      <a class="post" href="posts/Voyage-CTF-TryHackMe.html">
+        <div class="cat">[Web · Network Security]<span class="dot">·</span><span class="type">TryHackMe</span></div>
+        <h2>Voyage — CTF — TryHackMe</h2>
+        <div class="desc">A comprehensive walkthrough covering enumeration, web exploitation, and privilege-escalation techniques.</div>
+        <div class="meta"><span>2026</span><span>THM</span><span class="arrow">read →</span></div>
+      </a>
+
+      <a class="post" href="posts/race-condition-business-logic.html">
+        <div class="cat">[Web Security]<span class="dot">·</span><span class="type">Bug Bounty</span></div>
+        <h2>Race Condition Leading to Business-Logic Flaws</h2>
+        <div class="desc">Race conditions leveraged to bypass subscription/membership limits and affect business-logic features.</div>
+        <div class="meta"><span>2026</span><span>Bug Bounty</span><span class="arrow">read →</span></div>
+      </a>
+
+    </section>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="c">© 2026 Omar Mosalam · mosalam</div>
+      <nav>
+        <a href="https://x.com/Mesalam_403" target="_blank" rel="noopener">Twitter</a>
+        <a href="https://www.linkedin.com/in/mesalam" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:omarmeslam2@gmail.com">Contact</a>
+      </nav>
     </div>
-    <h3 class="post-title">
-        <a href="posts/Race-in-branches.html">Race condition (TOCTOU) in branch creation/activation</a>
-    </h3>
-    <p class="post-excerpt">
-    A writeup on bypassing a per-account limit of 5 branches by racing a non-atomic check-then-act flow. Using an HTTP/2 single-packet attack with unique branch names, multiple create requests pass the limit check before any commits — then the same technique is applied to the activation endpoint to exceed the active-branch cap.</p>
-    <a href="posts/Race-in-branches.html" class="read-more">
-        Read Writeup <i class="fa-solid fa-arrow-right"></i>
-    </a>
-</article>
-
-            
-<!-- Stored XSS in Admin Portal via dangerouslySetInnerHTML in Delete-Confirmation -->
-<article class="post-card">
-    <div class="post-meta">
-        <span class="badge">[Web Security]</span>
-        <span class="post-category"><i class="fa-solid fa-bug"></i> Bug Bounty</span>
-    </div>
-    <h3 class="post-title">
-        <a href="posts/stored-xss-admin-portal.html">Stored XSS in Admin Portal via dangerouslySetInnerHTML in Delete-Confirmation (Events & Actions)</a>
-    </h3>
-    <p class="post-excerpt">
-    A real-world writeup showing how an unsanitized free-text field in the Events & Actions feature, combined with a delete-confirmation dialog rendered via dangerouslySetInnerHTML, allowed a low-privilege account member to plant a Stored XSS payload that executes in the session of any user who later tries to delete it — opening the door to full privilege escalation on the admin portal</p>
-    <a href="posts/stored-xss-admin-portal.html" class="read-more">
-        Read Writeup <i class="fa-solid fa-arrow-right"></i>
-    </a>
-</article>
-            
-            <!-- IDOR in Form Configuration Endpoint -->
-<article class="post-card">
-    <div class="post-meta">
-        <span class="badge">[Web Security]</span>
-        <span class="post-category"><i class="fa-solid fa-bug"></i> Bug Bounty</span>
-    </div>
-    <h3 class="post-title">
-        <a href="posts/idor_form_writeup.html">IDOR in Form Configuration Endpoint Leading to Unauthorized Form Data Access and Persistent Access After Removal</a>
-    </h3>
-    <p class="post-excerpt">
-    A technical writeup detailing how an unauthenticated form configuration endpoint, combined with a group member's ability to harvest form UUIDs via the browser URL, allows a removed member to retain persistent read access to all shared forms — bypassing access revocation entirely.</p>
-    <a href="posts/idor_form_writeup.html" class="read-more">
-        Read Writeup <i class="fa-solid fa-arrow-right"></i>
-    </a>
-</article>
-            
-<!-- FireFlow Writeup (جديد) -->
-<article class="post-card">
-    <div class="post-content">
-        <div class="post-meta">
-            <span class="badge">[Web Exploitation - AI/MCP - K8s]</span>
-            <span class="post-category"><i class="fa-solid fa-flag"></i> CTF Writeup</span>
-        </div>
-        
-        <h3 class="post-title">
-            <a href="posts/fireflow.html">FireFlow - Hack The Box - Writeup</a>
-        </h3>
-        
-        <p class="post-description">
-            A full attack chain on a Hack The Box machine: Langflow RCE via CVE-2026-33017, credential harvesting from exposed environment variables, JWT alg:none forgery for admin access on an MCP tool server, Kubernetes service account abuse, and node escape through the Kubelet exec API to root
-        </p>
-        
-        <a href="posts/fireflow.html" class="read-more">
-            Read Writeup <i class="fa-solid fa-arrow-right"></i>
-        </a>
-    </div>
-</article>
-                
-                <!-- Open OAuth Dynamic Client Registration - Authorization Code Interception -->
-<article class="post-card">
-    <div class="post-meta">
-        <span class="badge">[Web Security]</span>
-        <span class="post-category"><i class="fa-solid fa-bug"></i> Bug Bounty</span>
-    </div>
-    <h3 class="post-title">
-        <a href="posts/Oauth_report.html">Open OAuth Dynamic Client Registration - Authorization Code Interception</a>
-    </h3>
-    <p class="post-excerpt">
-    A real-world writeup demonstrating how an unauthenticated OAuth dynamic client registration endpoint, combined with no redirect URI ownership check, allowed an attacker to hijack the authorization flow, steal a victim's access token, and take over their account via the MCP server</p>
-    <a href="posts/Oauth_report.html" class="read-more">
-        Read Writeup <i class="fa-solid fa-arrow-right"></i>
-    </a>
-</article>
-                 <!-- Pre-Account Takeover via Weak OTP Verification   -->               
-               <article class="post-card">
-    <div class="post-meta">
-        <span class="badge">[Web Security]</span>
-        <span class="post-category"><i class="fa-solid fa-bug"></i> Bug Bounty</span>
-    </div>
-    <h3 class="post-title">
-        <a href="posts/otp-bruteforce-account-takeover.html">Pre-Account Takeover via Weak OTP - Writeup</a>
-    </h3>
-    <p class="post-excerpt">
-    A real-world writeup demonstrating how a weak 5-digit OTP combined with missing rate limiting allowed an attacker to brute-force email verification and take over accounts before their real owners  </p>
-    <a href="posts/otp-bruteforce-account-takeover.html" class="read-more">
-        Read Writeup <i class="fa-solid fa-arrow-right"></i>
-    </a>
-</article>
-          <!-- Nexus Writeup (جديد) -->
-<article class="post-card">
-    <div class="post-content">
-        <div class="post-meta">
-            <span class="badge">[Web & Netwoork Exploitation - VAPT]</span>
-            <span class="post-category"><i class="fa-solid fa-flag"></i> CTF Writeup</span>
-        </div>
-        
-        <h3 class="post-title">
-            <a href="posts/nexus.html">Nexus - Hack The Box - Writeup</a>
-        </h3>
-        
-        <p class="post-description">
-            A full attack chain on a Hack The Box machine: subdomain enumeration, credential discovery via exposed files, Krayin CRM RCE exploitation, lateral movement, and privilege escalation through a path traversal vulnerability 
-        </p>
-        
-        <a href="posts/nexus.html" class="read-more">
-            Read Writeup <i class="fa-solid fa-arrow-right"></i>
-        </a>
-    </div>
-</article>
-                  <!-- Metasploitable 3 Writeup (جديد) -->
- <article class="post-card">
-                    <div class="post-content">
-                        <div class="post-meta">
-                            <span class="badge">[Network Security - VAPT]</span>
-                            <span class="post-category"><i class="fa-solid fa-flag"></i> CTF Writeup</span>
-                        </div>
-                        
-                        <h3 class="post-title">
-                            <a href="posts/metasploitable3-writeup-linux.html">Breaking Metasploitable 3: Step-by-Step Exploitation (Linux)</a>
-                        </h3>
-                        
-                        <p class="post-description">
-                            A detailed penetration testing walkthrough covering enumeration, service exploitation , privilege escalation , root access on Machine.
-                        </p>
-                        
-                        <a href="posts/metasploitable3-writeup-linux.html" class="read-more">
-                            Read Writeup <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </article>
-                
-                               <!-- Invitation Bypass   -->               
-                <article class="post-card">
-                    <div class="post-meta">
-                        <span class="badge">[Web Security]</span>
-                        <span class="post-category"><i class="fa-solid fa-bug"></i> Bug Bounty</span>
-                    </div>
-                    <h3 class="post-title">
-                        <a href="posts/Invitation-Bypass.html">Invitation Bypass - Writeup</a>
-                    </h3>
-                    <p class="post-excerpt">
-                    A real-world writeup demonstrating how invitation status manipulation can make invited users appear as existing group members     </p>
-                    <a href="posts/Invitation-Bypass.html" class="read-more">
-                        Read Writeup <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </article>
-                
-                <!-- Metasploitable 2 Writeup (جديد) -->
-                <article class="post-card">
-                    <div class="post-content">
-                        <div class="post-meta">
-                            <span class="badge">[Network Security - VAPT]</span>
-                            <span class="post-category"><i class="fa-solid fa-flag"></i> CTF Writeup</span>
-                        </div>
-                        
-                        <h3 class="post-title">
-                            <a href="posts/metasploitable2-writeup.html">Metasploitable 2 - Walkthrough & Exploitation</a>
-                        </h3>
-                        
-                        <p class="post-description">
-                            A detailed penetration testing walkthrough covering enumeration, service exploitation, and root access on Metasploitable 2.
-                        </p>
-                        
-                        <a href="posts/metasploitable2-writeup.html" class="read-more">
-                            Read Writeup <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Voyage CTF Writeup -->
-                <article class="post-card">
-                    <div class="post-content">
-                        <div class="post-meta">
-                            <span class="badge">[Web Security - Network Security]</span>
-                            <span class="post-category"><i class="fa-solid fa-flag"></i> CTF Writeup</span>
-                        </div>
-                        
-                        <h3 class="post-title">
-                            <a href="posts/Voyage-CTF-TryHackMe.html">Voyage - CTF - Try Hack Me </a>
-                        </h3>
-                        
-                        <p class="post-description">
-                            A comprehensive walkthrough covering enumeration, web exploitation, and privilege escalation techniques used to solve the Voyage machine on TryHackMe.
-                        </p>
-                        
-                        <a href="posts/Voyage-CTF-TryHackMe.html" class="read-more">
-                            Read Writeup <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Race Condition Card -->
-                <article class="post-card">
-                    <div class="post-meta">
-                        <span class="badge">[Web Security]</span>
-                        <span class="post-category"><i class="fa-solid fa-bug"></i> Bug Bounty</span>
-                    </div>
-                    <h3 class="post-title">
-                        <a href="posts/race-condition-business-logic.html">How Race Condition Leading to Business Logic Flaws Affecting Features</a>
-                    </h3>
-                    <p class="post-excerpt">
-                        A real-world writeup demonstrating how race conditions were leveraged to bypass subscription member limits and cause Broken Access Control in group management.
-                    </p>
-                    <a href="posts/race-condition-business-logic.html" class="read-more">
-                        Read Writeup <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </article>
-
-            </div>
-            
-        </main>
-
-    </div>
-
+  </footer>
 </body>
 </html>
