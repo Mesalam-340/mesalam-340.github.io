@@ -1,101 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141418">
+<title>About | Omar Mosalam</title>
+<meta name="description" content="About Omar Mosalam — penetration tester, bug-bounty hunter, and offensive-security researcher.">
+<style>
+  :root{
+    --bg:#141418; --surface:#1a1a1f;
+    --text:#ececf0; --muted:#8e8e98; --faint:#5c5c66;
+    --accent:#37d67a; --accent-dim:#2a9d5c; --border:#26262e;
+    --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+    --sans:-apple-system,"Segoe UI",system-ui,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
 
-    <title>About | Omar Mesalam</title>
+  nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;
+    padding:18px 40px;background:rgba(20,20,24,.82);backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+  .logo{font-family:var(--mono);font-size:20px;font-weight:700;letter-spacing:-.5px;color:var(--text);text-decoration:none;}
+  .logo .p{color:var(--accent);}
+  .nav-links{display:flex;align-items:center;gap:28px;}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:500;transition:color .15s;}
+  .nav-links a.active,.nav-links a:hover{color:var(--text);}
 
-    <link rel="stylesheet" href="css/style.css">
+  .wrap{max-width:860px;margin:0 auto;padding:0 32px;}
+
+  header.hero{padding:76px 0 40px;border-bottom:1px solid var(--border);}
+  .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:18px;}
+  .hero h1{font-size:50px;line-height:1.05;font-weight:800;letter-spacing:-1.4px;margin-bottom:20px;}
+  .hero .lead{font-size:19px;color:var(--text);max-width:680px;line-height:1.6;}
+
+  section{padding:46px 0;border-bottom:1px solid var(--border);}
+  section:last-of-type{border-bottom:none;}
+  .section-label{font-family:var(--mono);font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--faint);margin-bottom:22px;}
+  .prose p{font-size:16.5px;color:var(--muted);max-width:720px;margin-bottom:16px;line-height:1.75;}
+  .prose p strong{color:var(--text);font-weight:600;}
+
+  .focus-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+  .focus{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;
+    display:flex;align-items:center;gap:12px;transition:border-color .15s,transform .15s;}
+  .focus:hover{border-color:var(--accent-dim);transform:translateY(-2px);}
+  .focus .mk{color:var(--accent);font-family:var(--mono);font-size:14px;}
+  .focus .t{font-size:15px;font-weight:600;color:var(--text);}
+
+  .tags{display:flex;flex-wrap:wrap;gap:9px;}
+  .tag{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding:6px 13px;border:1px solid var(--border);border-radius:999px;}
+  .tag::before{content:"$ ";color:var(--accent-dim);}
+
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;}
+  .cta a{font-family:var(--mono);font-size:14px;text-decoration:none;padding:11px 20px;border-radius:10px;
+    border:1px solid var(--border);color:var(--text);transition:all .15s;display:inline-flex;align-items:center;gap:8px;}
+  .cta a:hover{border-color:var(--accent);color:var(--accent);}
+  .cta a.primary{background:var(--accent);color:#0c120d;border-color:var(--accent);font-weight:700;}
+  .cta a.primary:hover{background:#45e889;color:#0c120d;}
+
+  footer{border-top:1px solid var(--border);padding:34px 0;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  footer .c{font-family:var(--mono);font-size:13px;color:var(--faint);}
+  footer nav{position:static;padding:0;background:none;border:none;backdrop-filter:none;}
+  footer a{color:var(--muted);text-decoration:none;font-size:13px;margin-left:18px;}
+  footer a:hover{color:var(--accent);}
+
+  @media(max-width:620px){
+    nav{padding:16px 20px;} .nav-links{gap:16px;}
+    .hero h1{font-size:36px;}
+  }
+</style>
 </head>
-
 <body>
+  <nav>
+    <a class="logo" href="index.html">&gt; mosalam<span class="p">_</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="blog.html">Writeups</a>
+      <a class="active" href="about.html">About</a>
+      <a href="mailto:omarmeslam2@gmail.com">Contact</a>
+    </div>
+  </nav>
 
-<div class="container">
-
-    <header>
-
-        <h1>Omar Mesalam</h1>
-
-        <p>Cybersecurity Enthusiast & Penetration Tester</p>
-
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="blog.html">Blog</a>
-            <a href="about.html">About</a>
-            <a href="https://github.com/Mesalam-340">
-                GitHub
-            </a>
-        </nav>
-
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">// About</div>
+      <h1>About Me</h1>
+      <p class="lead">I'm Omar Mosalam — a penetration tester and bug-bounty hunter working in offensive security.</p>
     </header>
 
+    <section>
+      <div class="section-label">// Who I am</div>
+      <div class="prose">
+        <p>I focus on <strong>penetration testing</strong>, <strong>web application security</strong>, vulnerability research, and <strong>offensive security</strong>. My work is about finding the assumptions developers make — in web apps, APIs, networks, and Active Directory environments — and showing exactly how they break.</p>
+        <p>I learn by doing: hands-on labs, real-world testing, and CTFs. I document what I find and share it so others can learn the same techniques — not just the "what", but the "how" and "why" behind each finding.</p>
+      </div>
+    </section>
 
-    <main>
+    <section>
+      <div class="section-label">// Focus Areas</div>
+      <div class="focus-grid">
+        <div class="focus"><span class="mk">▹</span><span class="t">Penetration Testing</span></div>
+        <div class="focus"><span class="mk">▹</span><span class="t">Web Application Security</span></div>
+        <div class="focus"><span class="mk">▹</span><span class="t">API Security</span></div>
+        <div class="focus"><span class="mk">▹</span><span class="t">Bug Bounty</span></div>
+        <div class="focus"><span class="mk">▹</span><span class="t">CTF &amp; Security Labs</span></div>
+        <div class="focus"><span class="mk">▹</span><span class="t">Linux &amp; Windows Security</span></div>
+        <div class="focus"><span class="mk">▹</span><span class="t">Privilege Escalation</span></div>
+        <div class="focus"><span class="mk">▹</span><span class="t">Active Directory</span></div>
+      </div>
+    </section>
 
-        <section class="intro">
+    <section>
+      <div class="section-label">// Toolkit</div>
+      <div class="tags">
+        <span class="tag">Burp Suite</span>
+        <span class="tag">nmap</span>
+        <span class="tag">ffuf</span>
+        <span class="tag">netexec</span>
+        <span class="tag">impacket</span>
+        <span class="tag">BloodHound</span>
+        <span class="tag">Metasploit</span>
+        <span class="tag">Linux</span>
+      </div>
+    </section>
 
-            <h2>About Me</h2>
+    <section>
+      <div class="section-label">// Get in touch</div>
+      <div class="cta">
+        <a class="primary" href="mailto:omarmeslam2@gmail.com">Email me</a>
+        <a href="https://www.linkedin.com/in/mesalam" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://x.com/Mesalam_403" target="_blank" rel="noopener">Twitter</a>
+        <a href="https://github.com/Mesalam-340" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </div>
 
-            <p>
-                I'm Omar Mesalam, a cybersecurity enthusiast focused on
-                penetration testing, web security, vulnerability research,
-                and offensive security.
-            </p>
-
-        </section>
-
-
-        <section class="posts">
-
-            <h2>Focus Areas</h2>
-
-            <ul>
-                <li>Penetration Testing</li>
-                <li>Web Application Security</li>
-                <li>API Security</li>
-                <li>Bug Bounty</li>
-                <li>CTF & Security Labs</li>
-                <li>Linux & Windows Security</li>
-                <li>Privilege Escalation</li>
-            </ul>
-
-        </section>
-
-
-        <section class="posts">
-
-            <h2>About This Blog</h2>
-
-            <p>
-                This blog is where I document things I learn through
-                hands-on labs, penetration testing practice, CTFs,
-                security research, and personal projects.
-            </p>
-
-            <p>
-                The goal is to keep track of my learning journey and
-                share practical knowledge with other people interested
-                in cybersecurity.
-            </p>
-
-        </section>
-
-    </main>
-
-
-    <footer>
-
-        © 2026 Omar Mesalam ·
-
-        <a href="https://github.com/Mesalam-340">
-            GitHub
-        </a>
-
-    </footer>
-
-</div>
-
+  <footer>
+    <div class="wrap">
+      <div class="c">© 2026 Omar Mosalam · mosalam</div>
+      <nav>
+        <a href="https://x.com/Mesalam_403" target="_blank" rel="noopener">Twitter</a>
+        <a href="https://www.linkedin.com/in/mesalam" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:omarmeslam2@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
